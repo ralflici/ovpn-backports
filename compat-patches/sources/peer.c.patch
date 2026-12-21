@@ -1,5 +1,5 @@
 diff --git a/drivers/net/ovpn/peer.c b/drivers/net/ovpn/peer.c
-index c95656c..8677bd6 100644
+index 2067825..fcf1adb 100644
 --- a/drivers/net/ovpn/peer.c
 +++ b/drivers/net/ovpn/peer.c
 @@ -37,6 +37,17 @@ static void unlock_ovpn(struct ovpn_priv *ovpn,
@@ -32,7 +32,7 @@ index c95656c..8677bd6 100644
  }
  
  /**
-@@ -417,7 +432,7 @@ static __be32 ovpn_nexthop_from_skb4(struct sk_buff *skb)
+@@ -421,7 +436,7 @@ static __be32 ovpn_nexthop_from_skb4(struct sk_buff *skb)
  {
  	const struct rtable *rt = skb_rtable(skb);
  
@@ -41,7 +41,7 @@ index c95656c..8677bd6 100644
  		return rt->rt_gw4;
  
  	return ip_hdr(skb)->daddr;
-@@ -798,7 +813,7 @@ static __be32 ovpn_nexthop_from_rt4(struct ovpn_priv *ovpn, __be32 dest)
+@@ -860,7 +875,7 @@ static __be32 ovpn_nexthop_from_rt4(struct ovpn_priv *ovpn, __be32 dest)
  		return dest;
  	}
  
@@ -50,7 +50,7 @@ index c95656c..8677bd6 100644
  		goto out;
  
  	dest = rt->rt_gw4;
-@@ -828,7 +843,7 @@ static struct in6_addr ovpn_nexthop_from_rt6(struct ovpn_priv *ovpn,
+@@ -890,7 +905,7 @@ static struct in6_addr ovpn_nexthop_from_rt6(struct ovpn_priv *ovpn,
  		.daddr = dest,
  	};
  
@@ -59,7 +59,7 @@ index c95656c..8677bd6 100644
  	if (IS_ERR(entry)) {
  		net_dbg_ratelimited("%s: no route to host %pI6c\n",
  				    netdev_name(ovpn->dev), &dest);
-@@ -1463,8 +1478,12 @@ void ovpn_peer_keepalive_work(struct work_struct *work)
+@@ -1530,8 +1545,12 @@ void ovpn_peer_keepalive_work(struct work_struct *work)
  		netdev_dbg(ovpn->dev,
  			   "scheduling keepalive work: now=%llu next_run=%llu delta=%llu\n",
  			   next_run, now, next_run - now);

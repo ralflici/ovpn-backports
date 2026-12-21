@@ -22,6 +22,7 @@ clean_ovpn_selftests() {
 		"$PWD/tools/testing/selftests/net/ovpn" \
 		"$PWD/tools/testing/selftests/kselftest" \
 		"$PWD/tools/testing/selftests/Makefile" \
+		"$PWD/tools/testing/selftests/build_report.mk" \
 		"$PWD/tools/testing/selftests/lib.mk" \
 		"$PWD/tools/testing/selftests/kselftest.h" \
 		"$PWD/tools/testing/selftests/kselftest_harness.h" \
@@ -59,6 +60,8 @@ import_ovpn_selftests() {
 		"$PWD/tools/testing/selftests/"
 	cp "$source_tree/tools/testing/selftests/Makefile" \
 		"$PWD/tools/testing/selftests/Makefile"
+	cp "$source_tree/tools/testing/selftests/build_report.mk" \
+		"$PWD/tools/testing/selftests/build_report.mk"
 	cp "$source_tree/tools/testing/selftests/lib.mk" \
 		"$PWD/tools/testing/selftests/lib.mk"
 	cp "$source_tree/tools/testing/selftests/kselftest.h" \
